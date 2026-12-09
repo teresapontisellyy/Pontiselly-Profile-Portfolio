@@ -1,6 +1,6 @@
 # Website CV Pontiselly (Tailwind)
 
-Website CV dan portofolio dengan **Tailwind CSS (lewat CDN)** dan JavaScript biasa. Tidak perlu install Node.js atau build apa pun: tinggal upload ke GitHub.
+Website CV dan portofolio dengan **Tailwind CSS (lewat CDN)** dan JavaScript -> Tidak perlu install Node.js.
 
 Palet warna: Navy `#0F2340` · Biru korporat `#1F4E79` · Teal `#2A9D8F` · Latar `#F5F7FA` · Biru es `#E6EDF5`
 
