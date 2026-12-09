@@ -105,7 +105,7 @@ function kartuProject(p) {
       <div class="flex flex-1 flex-col gap-4 p-6">
         ${p.kategori ? `<p class="text-xs font-semibold uppercase tracking-widest text-teal">${esc(p.kategori)}</p>` : ""}
         <h3 class="-mt-2 text-xl font-semibold">${esc(p.judul)}</h3>
-        <p class="leading-relaxed text-ink/75 dark:text-kabut/70">${esc(p.deskripsi)}</p>
+        <p class="text-justify hyphens-auto leading-relaxed text-ink/75 dark:text-kabut/70">${esc(p.deskripsi)}</p>
         ${tagList(p.teknologi)}
         ${link ? `<div class="mt-auto flex gap-5 pt-2 text-sm">${link}</div>` : ""}
       </div>
@@ -190,7 +190,7 @@ function isiTimeline() {
         jenis: x.jenis,
         sekarang: /present|now|sekarang/i.test(x.periode),
         isi: x.poin?.length
-          ? `<ul class="list-disc space-y-1.5 border-t border-navy/10 pl-5 pt-4 text-[0.95rem] leading-relaxed text-ink/80 marker:text-teal dark:border-kabut/10 dark:text-kabut/75">${x.poin.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`
+          ? `<ul class="text-justify hyphens-auto list-disc space-y-1.5 border-t border-navy/10 pl-5 pt-4 text-[0.95rem] leading-relaxed text-ink/80 marker:text-teal dark:border-kabut/10 dark:text-kabut/75">${x.poin.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`
           : "",
       })
     )
@@ -227,7 +227,7 @@ function isiPrestasi() {
         <div>
           <p class="text-sm font-medium text-biru dark:text-teal">${esc(a.tanggal)}</p>
           <h4 class="font-semibold">${esc(a.judul)}</h4>
-          ${a.keterangan ? `<p class="mt-1 text-sm leading-relaxed text-ink/70 dark:text-kabut/65">${esc(a.keterangan)}</p>` : ""}
+          ${a.keterangan ? `<p class="text-justify hyphens-auto mt-1 text-sm leading-relaxed text-ink/70 dark:text-kabut/65">${esc(a.keterangan)}</p>` : ""}
         </div>
       </div>`
     )
