@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Ganti teks di bawah ini dengan data kamu (dipakai Google & preview link di WhatsApp/LinkedIn) -->
+  <title>Pontiselly — Statistics, Data Analysis &amp; Risk Management</title>
+  <meta name="description" content="CV and data &amp; statistics portfolio of Pontiselly, Statistics graduate of ITS working in risk management." />
+  <meta property="og:title" content="Pontiselly — Statistics, Data Analysis &amp; Risk Management" />
+  <meta property="og:description" content="CV and data &amp; statistics portfolio of Pontiselly." />
+  <meta property="og:type" content="website" />
+  <!-- <meta property="og:image" content="https://username.github.io/assets/preview.png" /> -->
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS lewat CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Pengaturan Tailwind: palet warna & font. Ganti warna di sini. -->
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+
+    @theme {
+      /* Palet profesional: navy + teal */
+      --color-navy: #0F2340;       /* judul, tombol utama, blok kontak */
+      --color-biru: #1F4E79;       /* biru korporat */
+      --color-teal: #2A9D8F;       /* aksen */
+      --color-kabut: #F5F7FA;      /* latar halaman */
+      --color-es: #E6EDF5;         /* latar section skill */
+
+      --color-kertas: #FFFFFF;     /* kartu */
+      --color-ink: #0F1B2D;        /* teks utama */
+      --color-malam: #0B1626;      /* latar mode gelap */
+      --color-malam-2: #13233B;    /* kartu mode gelap */
+
+      --font-judul: "Fraunces", Georgia, serif;
+      --font-sans: "Inter", system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+
+    /* Penanda menu aktif */
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px;
+      border-radius: 2px; background: var(--color-teal);
+      transform: scaleX(0); transition: transform .25s ease;
+    }
+    .nav-link.aktif { color: var(--color-teal); font-weight: 600; }
+    .nav-link.aktif::after { transform: scaleX(1); }
+    .nav-kontak.aktif { background: var(--color-teal); color: var(--color-ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-teal) 25%, transparent); }
+    .nav-hp.aktif { color: var(--color-teal); background: color-mix(in srgb, var(--color-teal) 12%, transparent); font-weight: 600; }
+
+    /* Animasi muncul saat di-scroll */
+    .muncul { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .muncul.tampil { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .muncul { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Versi cetak (Ctrl+P → Simpan sebagai PDF) */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .muncul { opacity: 1 !important; transform: none !important; }
+      section { padding-top: 1rem !important; padding-bottom: 1rem !important; break-inside: avoid; }
+    }
+  </style>
+
+  <script>
+    // Pasang tema sebelum halaman tampil supaya tidak berkedip
+    try {
+      const t = localStorage.getItem("tema");
+      if (t === "gelap" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      }
+    } catch (e) {}
+  </script>
+</head>
+
+<body class="bg-kabut font-sans text-ink antialiased transition-colors duration-300 dark:bg-malam dark:text-kabut">
+
+  <!-- ================= NAVBAR ================= -->
+  <header id="nav" class="no-print fixed inset-x-0 top-0 z-50 border-b border-transparent transition-all duration-300">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+      <a href="#atas" id="logo" class="font-judul text-2xl font-bold text-navy dark:text-es"></a>
+
+      <nav class="hidden items-center gap-8 text-sm font-medium md:flex">
+        <a href="#tentang" class="nav-link text-navy transition hover:text-ink dark:text-es/80 dark:hover:text-kabut">About</a>
+        <a href="#skill" class="nav-link text-navy transition hover:text-ink dark:text-es/80 dark:hover:text-kabut">Skills</a>
+        <a href="#project" class="nav-link text-navy transition hover:text-ink dark:text-es/80 dark:hover:text-kabut">Projects</a>
+        <a href="#pengalaman" class="nav-link text-navy transition hover:text-ink dark:text-es/80 dark:hover:text-kabut">Experience</a>
+        <a href="#prestasi" class="nav-link text-navy transition hover:text-ink dark:text-es/80 dark:hover:text-kabut">Awards</a>
+        <a href="#kontak" class="nav-kontak rounded-full bg-navy px-4 py-2 text-kabut transition hover:bg-ink dark:bg-teal dark:text-ink dark:hover:bg-es">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="tombol-tema" aria-label="Toggle light/dark theme"
+          class="grid size-10 cursor-pointer place-items-center rounded-full border border-navy/20 bg-kertas/70 text-navy transition hover:border-navy dark:border-kabut/15 dark:bg-malam-2 dark:text-es">
+          <!-- ikon bulan (tampil di mode terang) -->
+          <svg class="size-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <!-- ikon matahari (tampil di mode gelap) -->
+          <svg class="hidden size-5 dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button id="tombol-menu" aria-label="Open menu" aria-expanded="false"
+          class="grid size-10 cursor-pointer place-items-center rounded-full border border-navy/20 bg-kertas/70 text-navy md:hidden dark:border-kabut/15 dark:bg-malam-2 dark:text-es">
+          <svg class="size-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- menu HP -->
+    <nav id="menu-hp" class="hidden flex-col border-t border-navy/10 bg-kabut px-5 py-2 md:hidden dark:border-kabut/10 dark:bg-malam">
+      <a href="#tentang" class="nav-hp -mx-2 rounded-lg px-2 py-3 font-medium text-navy dark:text-es">About</a>
+      <a href="#skill" class="nav-hp -mx-2 rounded-lg px-2 py-3 font-medium text-navy dark:text-es">Skills</a>
+      <a href="#project" class="nav-hp -mx-2 rounded-lg px-2 py-3 font-medium text-navy dark:text-es">Projects</a>
+      <a href="#pengalaman" class="nav-hp -mx-2 rounded-lg px-2 py-3 font-medium text-navy dark:text-es">Experience</a>
+      <a href="#prestasi" class="nav-hp -mx-2 rounded-lg px-2 py-3 font-medium text-navy dark:text-es">Awards</a>
+      <a href="#kontak" class="nav-hp -mx-2 rounded-lg px-2 py-3 font-medium text-navy dark:text-es">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section id="atas" class="relative pb-20 pt-32 md:pb-28 md:pt-44">
+      <!-- dekorasi blur (memudar ke bawah) -->
+      <div aria-hidden="true" class="no-print pointer-events-none absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_bottom,black_60%,transparent)]">
+        <div class="absolute -right-40 -top-40 size-[32rem] rounded-full bg-teal/20 blur-3xl dark:bg-teal/10"></div>
+        <div class="absolute -left-32 top-1/3 size-[28rem] rounded-full bg-biru/15 blur-3xl dark:bg-biru/10"></div>
+      </div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-14 px-5 md:grid-cols-[1fr_auto]">
+        <div>
+          <p class="inline-flex items-center gap-2 rounded-full bg-kertas/80 px-4 py-1.5 text-sm font-medium text-navy ring-1 ring-navy/10 dark:bg-malam-2 dark:text-es dark:ring-kabut/10">
+            <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-teal opacity-75"></span><span class="relative inline-flex size-2 rounded-full bg-teal"></span></span>
+            <span id="lokasi"></span>
+          </p>
+          <h1 id="nama" class="mt-6 font-judul text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl md:text-7xl"></h1>
+          <p id="peran" class="mt-4 text-xl font-semibold text-navy md:text-2xl dark:text-teal"></p>
+          <p id="ringkasan" class="mt-6 max-w-xl text-lg leading-relaxed text-ink/80 dark:text-kabut/75"></p>
+          <div id="hero-tombol" class="no-print mt-9 flex flex-wrap gap-3"></div>
+        </div>
+
+        <div class="relative mx-auto size-56 md:mx-0 md:size-72">
+          <div aria-hidden="true" class="absolute inset-0 translate-x-5 translate-y-5 rotate-6 rounded-[2.5rem] bg-biru/70 dark:bg-biru/50"></div>
+          <div id="foto" class="relative grid size-full place-items-center overflow-hidden rounded-[2.5rem] bg-teal ring-8 ring-kabut dark:ring-malam"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TENTANG ================= -->
+    <section id="tentang" class="py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="mb-12 flex items-baseline gap-4">
+          <span class="font-judul text-5xl font-bold text-teal">01</span>
+          <h2 class="font-judul text-3xl font-bold md:text-4xl">About me</h2>
+        </div>
+        <div class="grid gap-12 md:grid-cols-[1.4fr_1fr]">
+          <div id="isi-tentang" class="space-y-5 text-lg leading-relaxed text-ink/85 dark:text-kabut/80"></div>
+          <div id="statistik" class="grid grid-cols-3 gap-3 self-start md:grid-cols-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILL ================= -->
+    <section id="skill" class="bg-es/60 py-20 md:py-28 dark:bg-malam-2/60">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="mb-12 flex items-baseline gap-4">
+          <span class="font-judul text-5xl font-bold text-biru">02</span>
+          <h2 class="font-judul text-3xl font-bold md:text-4xl">Skills</h2>
+        </div>
+        <div id="isi-skill" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECT ================= -->
+    <section id="project" class="py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="mb-8 flex items-baseline gap-4">
+          <span class="font-judul text-5xl font-bold text-teal">03</span>
+          <h2 class="font-judul text-3xl font-bold md:text-4xl">Portfolio projects</h2>
+        </div>
+        <div id="filter" class="no-print mb-8 flex flex-wrap gap-2"></div>
+        <div id="isi-project" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- ================= PENGALAMAN & PENDIDIKAN ================= -->
+    <section id="pengalaman" class="py-20 md:py-28">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="mb-12 flex items-baseline gap-4">
+          <span class="font-judul text-5xl font-bold text-biru">04</span>
+          <h2 class="font-judul text-3xl font-bold md:text-4xl">Experience &amp; education</h2>
+        </div>
+        <div id="blok-kerja">
+          <h3 class="mb-6 text-sm font-semibold uppercase tracking-widest text-navy dark:text-es">Work &amp; internship</h3>
+          <div id="isi-pengalaman" class="grid gap-5 md:grid-cols-2"></div>
+        </div>
+        <div id="blok-sekolah" class="mt-14">
+          <h3 class="mb-6 text-sm font-semibold uppercase tracking-widest text-navy dark:text-es">Education</h3>
+          <div id="isi-pendidikan" class="grid gap-5 md:grid-cols-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PENGHARGAAN & SERTIFIKASI ================= -->
+    <section id="prestasi" class="bg-es/60 py-20 md:py-28 dark:bg-malam-2/60">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="mb-12 flex items-baseline gap-4">
+          <span class="font-judul text-5xl font-bold text-teal">05</span>
+          <h2 class="font-judul text-3xl font-bold md:text-4xl">Awards &amp; certifications</h2>
+        </div>
+        <div class="grid gap-12 md:grid-cols-2">
+          <div id="blok-penghargaan">
+            <h3 class="mb-6 text-sm font-semibold uppercase tracking-widest text-navy dark:text-es">Awards</h3>
+            <div id="isi-penghargaan" class="space-y-4"></div>
+          </div>
+          <div id="blok-sertifikasi">
+            <h3 class="mb-6 text-sm font-semibold uppercase tracking-widest text-navy dark:text-es">Certifications</h3>
+            <div id="isi-sertifikasi" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KONTAK ================= -->
+    <section id="kontak" class="px-5 py-20 md:py-28">
+      <div class="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-navy px-8 py-14 text-kabut md:px-16 md:py-20 dark:bg-malam-2">
+        <div aria-hidden="true" class="no-print pointer-events-none absolute -right-20 -top-20 size-72 rounded-full bg-teal/30 blur-3xl"></div>
+        <div class="relative">
+          <p class="text-sm font-semibold uppercase tracking-widest text-es">06 · Contact</p>
+          <h2 class="mt-4 max-w-2xl font-judul text-4xl font-bold leading-tight md:text-5xl">Let's work together.</h2>
+          <div id="isi-kontak" class="mt-10 flex flex-wrap gap-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 border-t border-navy/15 px-5 py-8 text-sm text-navy dark:border-kabut/10 dark:text-es/70">
+    <p>© <span id="tahun"></span> <span id="nama-footer"></span></p>
+    <a href="#atas" class="no-print hover:text-ink dark:hover:text-kabut">Back to top ↑</a>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
