@@ -128,12 +128,13 @@ const CV = {
       ],
     },
     {
-      posisi: "Graduate Trainee – Channel & Category Development (Beauty Care Consumer)",
+      posisi: "Channel & Category Development (Beauty Care Consumer)",
       tempat: "PT Akasha Wira International Tbk",
       logo: "assets/logo/akasha.png",
-      jenis: "Graduate Trainee",
+      jenis: "Channel & Category Development",
       periode: "May 2024 – Nov 2025",
       poin: [
+        "Started as a Graduate Trainee in Trade Marketing and was promoted to Channel & Category Development.",
         "Planned, executed, monitored, and evaluated loyalty programs for the Makarizo business unit.",
         "Analysed Sales to Trade and Consumer Buying reports to plan trade programs for each region.",
         "Created production forecasts for the factory based on historical sales and trends.",
